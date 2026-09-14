@@ -1,9 +1,14 @@
-# Python
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+work/
+dist/
 
-# OS/editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Archives personnelles et sondes propres à la session Fusion locale.
+docs/reprise/
+docs/ESSAI_FUSION_PB[89]*.md
+docs/ETUDE_QUALITE_PERFORMANCES.md
+docs/MODIFICATIONS_EN_COURS.md
+tools/*
+!tools/build_release.py
