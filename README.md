@@ -1,19 +1,21 @@
 # Fusion 360 Sketch Curve Cleaner 3.0.0
 
-Nettoyage des esquisses natives Fusion et des SVG/DXF importés ou copiés. Auteur : RICHARD Francois — GPL-3.0-only.
+Clean overlapping geometry in native Fusion sketches and imported or copied SVG/DXF drawings. Author: RICHARD Francois — GPL-3.0-only.
 
-- [Notice de la version 3.0.0](SketchCurveCleanerLocalizedAddIn/README.md)
-- [Installation et retour arrière](SketchCurveCleanerLocalizedAddIn/INSTALL.md)
-- [Historique des changements](SketchCurveCleanerLocalizedAddIn/CHANGELOG.md)
-- [Code du complément](SketchCurveCleanerLocalizedAddIn/SketchCurveCleanerLocalizedAddIn.py)
-- [Essai de réduction des points PB7](docs/ESSAI_POINTS_PB7.md)
+- [Version 3.0.0 user guide](SketchCurveCleanerLocalizedAddIn/README.md)
+- [Installation and rollback](SketchCurveCleanerLocalizedAddIn/INSTALL.md)
+- [Changelog](SketchCurveCleanerLocalizedAddIn/CHANGELOG.md)
+- [Add-in source code](SketchCurveCleanerLocalizedAddIn/SketchCurveCleanerLocalizedAddIn.py)
+- [PB7 point reduction trial](docs/ESSAI_POINTS_PB7.md)
 
-Le complément et son installateur sont regroupés dans `SketchCurveCleanerLocalizedAddIn/`. Les documents d’essais dans `docs/` sont historiques. La notice 3.0.0 fait référence pour le comportement livré.
+The add-in and its installer are grouped in `SketchCurveCleanerLocalizedAddIn/`. Trial reports in `docs/` are historical records. The 3.0.0 user guide describes the released behavior.
 
-## Développement
+Documentation is in English. The command interface supports English and French according to the language detected in Fusion.
 
-Tests hors Fusion : `python -m unittest discover -s tests -v`.
+## Development
 
-Création du paquet : `python tools/build_release.py`. L’archive est produite dans `dist/`, avec une empreinte SHA-256.
+Run tests outside Fusion: `python -m unittest discover -s tests -v`.
 
-Les sauvegardes, captures, sondes de diagnostic et mesures brutes restent locales et ne sont pas publiées. Le test utilisant la capture PB7 est ignoré lorsque ce fichier local est absent.
+Build the package: `python tools/build_release.py`. The archive and its SHA-256 checksum are written to `dist/`.
+
+Backups, snapshots, diagnostic probes, and raw measurements remain local and are not published. The test using the PB7 snapshot is skipped when that local file is unavailable.

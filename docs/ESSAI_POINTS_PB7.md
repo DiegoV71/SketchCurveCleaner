@@ -1,19 +1,19 @@
-# Réduction des points de PB7 — 14 septembre 2026
+# PB7 point reduction — September 14, 2026
 
-Essai réalisé sur une copie du document actif `tests DXF v7`, nommée `ESSAI reduction points PB7`. L'original n'a pas été modifié. Sauvegarde préalable : `work/pb7_before_point_trial_20260914.f3d`.
+Historical trial performed on a copy of the active document `tests DXF v7`, named `ESSAI reduction points PB7`. The original was not modified. Prior backup: `work/pb7_before_point_trial_20260914.f3d`.
 
-Le nettoyage actuel des courbes a supprimé 998 courbes et fait passer le nombre de points de 1 052 à 956. Le diagnostic des points a ensuite trouvé sept groupes de points superposés (huit points en excès), avec un seuil de 1e-9 cm.
+Curve cleanup removed 998 curves and reduced the point count from 1,052 to 956. Point diagnostics then found seven groups of coincident points (eight excess points), using a threshold of 1e-9 cm.
 
-Six points de jonction de lignes sans contraintes directes, fixation ou référence ont été fusionnés par `SketchPoint.merge`, à coordonnées identiques. Cette opération rattache les courbes au point conservé. Les centres de trois cercles concentriques ont été conservés séparément. Le seul point non connecté n'a pas été supprimé arbitrairement.
+Six line junction points without direct constraints, fixed status, or references were merged at identical coordinates using `SketchPoint.merge`. This operation attaches curves to the retained point. The centers of three concentric circles were kept separate. The only unconnected point was not arbitrarily deleted.
 
-Résultat de la fusion : **956 → 950 points**, en 1,13 seconde, aucun échec. Les 938 courbes restent valides et leurs signatures géométriques inchangées ; les 43 profils et les 76 contraintes sont conservés en nombre. Ces contrôles ne constituent pas une preuve de conservation de toutes les dépendances externes au document.
+Merge result: **956 → 950 points**, in 1.13 seconds, with no failures. All 938 curves remained valid and their geometric signatures unchanged; the counts of 43 profiles and 76 constraints were preserved. These checks do not prove that all dependencies external to the document were preserved.
 
-La recherche complémentaire de sommets non protégés entre deux segments collinéaires n'a trouvé aucun candidat exactement collinéaire. Six sommets seraient candidats avec une déviation locale de 0,01 mm, mais aucune simplification approximative n'a été appliquée.
+An additional search for unprotected vertices between two collinear segments found no exactly collinear candidates. Six vertices would qualify with a local deviation of 0.01 mm, but no approximate simplification was applied.
 
-La liste « Profondeur » affichée sous le curseur ne prouve donc pas à elle seule une multiplicité de points exactement superposés : des points distincts et proches peuvent être proposés ensemble. Sur la PB7 examinée après nettoyage, seuls 15 points avaient un autre point à moins de 0,01 mm (les sept groupes ci-dessus).
+The **Depth** list displayed under the cursor therefore does not, by itself, prove that multiple points are exactly coincident: distinct nearby points can appear together. In the PB7 copy examined after cleanup, only 15 points had another point within 0.01 mm (the seven groups above).
 
-La réduction des points reste un essai séparé ; le complément installé n'a pas été modifié pour l'automatiser.
+At the time of this trial, point reduction was a separate experiment; the installed add-in had not yet been changed to automate it. See the 3.0.0 user guide for the released option.
 
-Preuves : `work/pb7_point_merge_result.json`, `work/point_trial_groups.json`, `work/pb7_collinear_point_counts.json`. Résultat sauvegardé : `work/pb7_points_reduced.f3d`.
+Evidence: `work/pb7_point_merge_result.json`, `work/point_trial_groups.json`, `work/pb7_collinear_point_counts.json`. Saved result: `work/pb7_points_reduced.f3d`.
 
-API utilisée : [SketchPoint.merge](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/SketchPoint_merge.htm).
+API used: [SketchPoint.merge](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/SketchPoint_merge.htm).

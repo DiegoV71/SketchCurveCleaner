@@ -2,25 +2,25 @@
 
 ## Windows
 
-1. Décompresser le ZIP en conservant le dossier `SketchCurveCleanerLocalizedAddIn`.
-2. Dans Fusion, ouvrir **Utilitaires → Scripts et compléments → Compléments**, puis arrêter SketchCurveCleanerLocalizedAddIn s’il est actif.
-3. Exécuter `install_to_fusion360.bat` depuis le dossier décompressé. L’installateur sauvegarde les fichiers existants avant de copier les nouveaux ; il ne supprime pas le dossier installé.
-4. Revenir dans Fusion et démarrer le complément. Vérifier **3.0.0** dans le titre de sa commande. Activer « Exécuter au démarrage » si souhaité.
+1. Extract the ZIP, keeping the `SketchCurveCleanerLocalizedAddIn` folder.
+2. In Fusion, open **Utilities → Scripts and Add-Ins → Add-Ins** and stop SketchCurveCleanerLocalizedAddIn if it is running.
+3. Run `install_to_fusion360.bat` from the extracted folder. The installer backs up existing files before copying the new ones; it does not delete the installed folder.
+4. Return to Fusion and start the add-in. Check that **3.0.0** appears in its command title. Enable **Run on Startup** if desired.
 
-Destination : `%APPDATA%\Autodesk\Autodesk Fusion 360\API\AddIns\SketchCurveCleanerLocalizedAddIn`.
+Destination: `%APPDATA%\Autodesk\Autodesk Fusion 360\API\AddIns\SketchCurveCleanerLocalizedAddIn`.
 
-Sauvegardes de l’installateur : `%APPDATA%\SketchCurveCleaner\backups`.
+Installer backups: `%APPDATA%\SketchCurveCleaner\backups`.
 
-## Installation manuelle
+## Manual installation
 
-Copier le fichier Python et le manifeste de même nom, ainsi que LICENSE, README.md et CHANGELOG.md, dans un dossier `SketchCurveCleanerLocalizedAddIn` du répertoire AddIns de Fusion. Arrêter puis redémarrer le complément après une mise à jour. Aucun redémarrage complet de Fusion n’est normalement nécessaire.
+Copy the Python file and matching manifest, together with LICENSE, README.md, and CHANGELOG.md, into a `SketchCurveCleanerLocalizedAddIn` folder in Fusion's AddIns directory. Stop and restart the add-in after an update. A full Fusion restart is normally unnecessary.
 
-Sur macOS, utiliser l’ajout manuel d’un complément dans Scripts et compléments et sélectionner le dossier décompressé. Cette livraison a été validée sous Windows ; l’installateur automatique est réservé à Windows.
+On macOS, manually add an add-in in Scripts and Add-Ins and select the extracted folder. This release was validated on Windows; the automatic installer is Windows-only.
 
-## Retour à la version précédente
+## Rollback
 
-Arrêter le complément, restaurer ses fichiers Python et manifeste depuis la sauvegarde, puis le redémarrer. Les données d’esquisse ne sont pas incluses dans la sauvegarde de l’installateur.
+Stop the add-in, restore its Python file and manifest from the backup, and start it again. The installer backup does not include sketch data.
 
-## Désinstallation
+## Uninstallation
 
-Arrêter le complément puis utiliser `uninstall_from_fusion360.bat` sous Windows, ou supprimer manuellement son dossier AddIns. Les documents Fusion ne sont pas supprimés.
+Stop the add-in, then run `uninstall_from_fusion360.bat` on Windows or manually remove its AddIns folder. Fusion documents are not deleted.

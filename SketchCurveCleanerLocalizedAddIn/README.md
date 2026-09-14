@@ -1,58 +1,60 @@
 # Sketch Curve Cleaner 3.0.0
 
-Complément Autodesk Fusion pour nettoyer les superpositions dans les esquisses créées dans Fusion et les SVG/DXF importés ou copiés. Auteur : RICHARD Francois. Licence : GPL-3.0-only.
+An Autodesk Fusion add-in for cleaning overlapping geometry in native sketches and imported or copied SVG/DXF drawings. Author: RICHARD Francois. License: GPL-3.0-only.
 
-## Utilisation
+## Usage
 
-1. Modifier une esquisse ou la sélectionner dans le navigateur Fusion.
-2. Lancer **Nettoyer les superpositions d’esquisse 3.0.0**, dans le panneau Modifier.
-3. Cliquer sur **Analyser**, puis lire le bilan.
-4. Cliquer sur **Appliquer** pour effectuer le nettoyage. Les réglages modifiés imposent une nouvelle analyse.
+1. Edit a sketch or select it in the Fusion browser.
+2. Run **Clean Sketch Overlaps 3.0.0** from the Modify panel.
+3. Click **Analyze** and read the results.
+4. Click **Apply** to perform the cleanup. Changing settings requires a new analysis.
 
-Analyser ne crée pas de géométrie et ne supprime rien. Appliquer utilise le plan déjà calculé si les réglages et l’esquisse cible n’ont pas changé. Annuler ferme la commande ; pendant le traitement, l’annulation est prise en compte entre les opérations natives. Une application interrompue peut avoir déjà effectué une partie des suppressions.
+Analyze neither creates nor deletes geometry. Apply uses the previously computed plan if the settings and target sketch have not changed. Cancel closes the command; during processing, cancellation takes effect between native operations. An interrupted cleanup may already have performed some deletions.
 
-## Réglages principaux
+The command interface supports English and French according to the language detected in Fusion. The labels below refer to the English interface.
 
-| Réglage | Effet |
+## Main settings
+
+| Setting | Effect |
 |---|---|
-| Limiter à la sélection | Traiter uniquement les courbes sélectionnées. Désactivé : toute l’esquisse cible. |
-| Tolérance | Distance affichée en millimètres, 0,01 mm par défaut. Ce n’est pas une tolérance de simplification des contours. |
-| Corriger les chevauchements | Retirer les portions superposées de lignes, en conservant leur support géométrique. Désactivé par défaut. |
+| Selection only | Process only selected curves. When disabled, process the entire target sketch. |
+| Tolerance | Distance displayed in millimeters; default: 0.01 mm. This is not a contour simplification tolerance. |
+| Correct partial overlaps | Remove overlapping portions of straight lines while keeping them on their original geometric support. Disabled by default. |
 
-La suppression des doublons et des segments entièrement recouverts est automatique. Les chevauchements partiels sont signalés même si leur correction est désactivée.
+Duplicate removal and deletion of fully covered line segments are automatic. Partial overlaps are reported even when correction is disabled.
 
-## Options avancées
+## Advanced options
 
-- **Courbes fixées** : permet le nettoyage des doublons fixés ; activé par défaut.
-- **Courbes projetées/références** : désactivé par défaut. Autoriser cette option peut affecter des relations de projection.
-- **Courbes contraintes/cotées** : désactivé par défaut. Autoriser cette option peut supprimer des contraintes ou des cotes avec leurs courbes.
-- **Grandes esquisses** : autorise le dépassement du seuil normal de 5 000 courbes/lignes. Le temps de lecture peut être important.
-- **Fusionner les points superposés** : désactivé par défaut. Fusionne uniquement des points de lignes aux mêmes coordonnées, dans la limite numérique de 1e-9 cm. Les points directement contraints/cotés, fixés ou référencés sont conservés. Les courbes fixées ou référencées, les centres de cercles, les points isolés et les points internes des splines sont exclus. En sélection limitée, toutes les lignes rattachées au point doivent appartenir à la sélection. Les contraintes des lignes conservées restent attachées à ces lignes. Il n’y a pas de simplification approximative du contour.
+- **Clean fixed curves too**: allow cleanup of fixed duplicates; enabled by default.
+- **Projected curves**: disabled by default. Enabling this option may affect projection relationships.
+- **Constrained/dimensioned curves**: disabled by default. Enabling this option may delete constraints or dimensions together with their curves.
+- **Large sketches**: allow processing beyond the normal limit of 5,000 curves/lines. Reading the geometry may take considerable time.
+- **Merge coincident line points**: disabled by default. Merge only line points at the same coordinates, within a numerical threshold of 1e-9 cm. Points with direct constraints, dimensions, fixed status, or references are preserved. Fixed or referenced curves, circle centers, isolated points, and internal spline points are excluded. With Selection only enabled, every line attached to a point must belong to the selection. Constraints on retained lines stay attached to those lines. No approximate contour simplification is performed.
 
-La fusion des points revérifie les candidats après suppression des courbes ; certains peuvent avoir déjà disparu et ne sont alors pas fusionnés une seconde fois.
+Point merging rechecks candidates after curve deletion. Candidates that have already disappeared are not merged again.
 
-## Comportement du moteur
+## Cleanup behavior
 
-Les splines ajustées et à points de contrôle sont analysées par leur définition NURBS complète, sans conversion en segments. Une signature arrondie sélectionne des candidats ; une vérification géométrique supplémentaire précède la suppression. Des courbes équivalentes mais décrites par des NURBS différentes peuvent rester distinctes.
+Fit-point and control-point splines are compared using their complete NURBS definitions, without conversion into segments. Rounded signatures identify candidates; an additional geometry check precedes deletion. Equivalent curves with different NURBS representations may remain separate.
 
-Les suppressions sont effectuées par lots de 200. Les échecs sont comptés par entité, sans répétition automatique des suppressions échouées. Les segments de remplacement sont créés avant de retirer leurs sources.
+Deletions run in batches of 200. Failures are counted per entity, without automatically retrying failed deletions. Replacement segments are created before their sources are removed.
 
-Les doublons initialement protégés sont revérifiés pendant Appliquer si certaines contraintes ont disparu à la suite du nettoyage. Ils ne sont retirés que s’ils sont alors libres de contraintes/cotes et qu’un représentant géométrique identique reste valide. Le complément ne supprime pas explicitement les contraintes pour débloquer ce traitement.
+Initially protected duplicates are rechecked during Apply if constraints disappear as a result of cleanup. They are removed only when no constraints or dimensions remain and an identical geometric representative is still valid. The add-in does not explicitly delete constraints to enable this processing.
 
-## Limites et performances
+## Limitations and performance
 
-Les appels Fusion passent par le fil principal de l’application. Le compteur indique l’avancement, mais un appel natif en cours ne peut pas être interrompu immédiatement. Un dessin dense peut prendre plus d’une minute.
+Fusion API calls run on the application's main thread. The counter shows progress, but a native call already in progress cannot be interrupted immediately. A dense drawing can take more than a minute.
 
-Mesures sur les copies de test utilisées pendant le développement, sur la machine de l’auteur :
+Measurements from development test copies on the author's machine:
 
-| Cas | Résultat | Temps mesuré |
+| Case | Result | Measured time |
 |---|---|---|
-| PB7, fusion des points après nettoyage | 956 → 950 points ; 938 courbes et 43 profils conservés | Environ 3 s, analyse et application |
+| PB7, point merging after curve cleanup | 956 → 950 points; 938 curves and 43 profiles retained | About 3 s, analysis and application |
 
-Ces contrôles ne prouvent pas la conservation de toutes les dépendances externes dans tous les documents. Le nettoyage n’assemble pas arbitrairement les points proches, ne simplifie pas les contours courbes et ne reconstruit pas les superpositions partielles de splines ou d’arcs. Des doublons protégés peuvent rester et sont signalés.
+These checks do not prove that all external dependencies are preserved in every document. Cleanup does not arbitrarily join nearby points, simplify curved contours, or reconstruct partial overlaps of splines or arcs. Protected duplicates may remain and are reported.
 
-## Installation et mise à jour
+## Installation and updates
 
-Voir [INSTALL.md](INSTALL.md). Le numéro 3.0.0 apparaît dans le titre de la commande. Aucun paquet Python supplémentaire n’est nécessaire dans Fusion.
+See [INSTALL.md](INSTALL.md). Version 3.0.0 appears in the command title. No additional Python packages are required inside Fusion.
 
-Voir [CHANGELOG.md](CHANGELOG.md) pour les évolutions. Les outils de diagnostic, sauvegardes F3D, archives de conversation et le pré-nettoyeur SVG externe ne font pas partie du paquet de livraison.
+See [CHANGELOG.md](CHANGELOG.md) for changes. Diagnostic tools, F3D backups, conversation archives, and the external SVG pre-cleaner are not included in the release package.
